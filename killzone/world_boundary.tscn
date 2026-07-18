@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dryvicg0hwlxi"]
+
+[ext_resource type="PackedScene" uid="uid://df6fegr1u701u" path="res://killzone/killzone.tscn" id="1_xl0c4"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yuy2b"]
+
+[node name="WorldBoundary" type="Node2D" unique_id=278746454]
+
+[node name="Killzone" parent="." unique_id=2063775884 instance=ExtResource("1_xl0c4")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=111706113]
+shape = SubResource("WorldBoundaryShape2D_yuy2b")

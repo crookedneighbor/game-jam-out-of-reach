@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bapp1jeqk3ltv"]
+
+[ext_resource type="PackedScene" uid="uid://c4v73ylvw61y2" path="res://player/player.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://j8t7gexuxh1d" path="res://platform/platform.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://dryvicg0hwlxi" path="res://killzone/world_boundary.tscn" id="3_feb5d"]
+
+[node name="Game" type="Node2D" unique_id=437270763]
+
+[node name="Player" parent="." unique_id=113298104 instance=ExtResource("1_80nbo")]
+
+[node name="Platform" parent="." unique_id=2842285 instance=ExtResource("2_e2o6t")]
+position = Vector2(11, 246)
+
+[node name="Platform2" parent="." unique_id=1554009676 instance=ExtResource("2_e2o6t")]
+position = Vector2(426, 204)
+
+[node name="Platform3" parent="." unique_id=1009950720 instance=ExtResource("2_e2o6t")]
+position = Vector2(850, 408)
+
+[node name="WorldBoundary" parent="." unique_id=278746454 instance=ExtResource("3_feb5d")]
+position = Vector2(108, 646)

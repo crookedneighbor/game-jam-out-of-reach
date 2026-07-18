@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://j8t7gexuxh1d"]
+
+[sub_resource type="Gradient" id="Gradient_w5ddp"]
+colors = PackedColorArray(0.7262233, 3.4172833e-06, 5.7756904e-07, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x5ryl"]
+gradient = SubResource("Gradient_w5ddp")
+fill_to = Vector2(0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x5ryl"]
+size = Vector2(154, 34)
+
+[node name="Platform" type="StaticBody2D" unique_id=2842285]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=157698767]
+position = Vector2(-2.0000038, -7)
+scale = Vector2(2.40625, 0.53125)
+texture = SubResource("GradientTexture2D_x5ryl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1676500803]
+position = Vector2(-1, -7)
+shape = SubResource("RectangleShape2D_x5ryl")
+one_way_collision = true
