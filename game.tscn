@@ -9,7 +9,8 @@
 [node name="Player" parent="." unique_id=113298104 instance=ExtResource("1_80nbo")]
 
 [node name="Platform" parent="." unique_id=2842285 instance=ExtResource("2_e2o6t")]
-position = Vector2(11, 246)
+position = Vector2(667, 550)
+scale = Vector2(10, 1)
 
 [node name="Platform2" parent="." unique_id=1554009676 instance=ExtResource("2_e2o6t")]
 position = Vector2(426, 204)
@@ -18,4 +19,4 @@ position = Vector2(426, 204)
 position = Vector2(850, 408)
 
 [node name="WorldBoundary" parent="." unique_id=278746454 instance=ExtResource("3_feb5d")]
-position = Vector2(108, 646)
+position = Vector2(76, 1149)
