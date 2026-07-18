@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://by5nk74vwjvh2" path="res://icon.svg" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://bf3060otn4xwb" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="PackedScene" uid="uid://cwk4wdm4gmbl" path="res://player/hand.tscn" id="3_g1dw6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yuy2b"]
 radius = 72.0
@@ -21,3 +22,9 @@ shape = SubResource("CapsuleShape2D_yuy2b")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=138700807]
 limit_bottom = 800
+
+[node name="RightHand" parent="." unique_id=216123478 instance=ExtResource("3_g1dw6")]
+position = Vector2(107, -132)
+
+[node name="LeftHand" parent="." unique_id=759297434 instance=ExtResource("3_g1dw6")]
+position = Vector2(-124, -135)
