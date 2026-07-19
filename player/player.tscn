@@ -24,7 +24,12 @@ shape = SubResource("CapsuleShape2D_yuy2b")
 limit_bottom = 800
 
 [node name="RightHand" parent="." unique_id=216123478 instance=ExtResource("3_g1dw6")]
-position = Vector2(107, -132)
+position = Vector2(104, -120)
+hand_direction = "Right"
 
 [node name="LeftHand" parent="." unique_id=759297434 instance=ExtResource("3_g1dw6")]
-position = Vector2(-124, -135)
+position = Vector2(-112, -120)
+hand_direction = "Left"
+
+[connection signal="grapple" from="RightHand" to="." method="_on_right_hand_grapple"]
+[connection signal="grapple" from="LeftHand" to="." method="_on_left_hand_grapple"]

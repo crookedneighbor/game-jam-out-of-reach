@@ -8,15 +8,35 @@
 
 [node name="Player" parent="." unique_id=113298104 instance=ExtResource("1_80nbo")]
 
-[node name="Platform" parent="." unique_id=2842285 instance=ExtResource("2_e2o6t")]
+[node name="WorldBoundary" parent="." unique_id=278746454 instance=ExtResource("3_feb5d")]
+position = Vector2(76, 1149)
+
+[node name="Node" type="Node" parent="." unique_id=1777348994]
+
+[node name="Platform" parent="Node" unique_id=2842285 instance=ExtResource("2_e2o6t")]
 position = Vector2(667, 550)
 scale = Vector2(10, 1)
 
-[node name="Platform2" parent="." unique_id=1554009676 instance=ExtResource("2_e2o6t")]
+[node name="Platform2" parent="Node" unique_id=1554009676 instance=ExtResource("2_e2o6t")]
 position = Vector2(426, 204)
 
-[node name="Platform3" parent="." unique_id=1009950720 instance=ExtResource("2_e2o6t")]
-position = Vector2(850, 408)
+[node name="Platform3" parent="Node" unique_id=1009950720 instance=ExtResource("2_e2o6t")]
+position = Vector2(649, -220)
 
-[node name="WorldBoundary" parent="." unique_id=278746454 instance=ExtResource("3_feb5d")]
-position = Vector2(76, 1149)
+[node name="Platform4" parent="Node" unique_id=2088769053 instance=ExtResource("2_e2o6t")]
+position = Vector2(649, -220)
+
+[node name="Platform5" parent="Node" unique_id=1116012108 instance=ExtResource("2_e2o6t")]
+position = Vector2(392, -487)
+
+[node name="Platform6" parent="Node" unique_id=1370208644 instance=ExtResource("2_e2o6t")]
+position = Vector2(426, -983)
+
+[node name="Platform7" parent="Node" unique_id=598916574 instance=ExtResource("2_e2o6t")]
+position = Vector2(267, -53)
+
+[node name="Platform8" parent="Node" unique_id=975477563 instance=ExtResource("2_e2o6t")]
+position = Vector2(857, 207)
+
+[node name="Platform9" parent="Node" unique_id=1348149929 instance=ExtResource("2_e2o6t")]
+position = Vector2(684, -725)
