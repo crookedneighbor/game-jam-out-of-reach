@@ -31,7 +31,7 @@ tile_map_data = PackedByteArray("AADY/xAAAAAAAAkAAADY/xEAAAAAAAkAAADY/xIAAAAAAAk
 tile_set = SubResource("TileSet_yuy2b")
 
 [node name="Player" parent="." unique_id=113298104 instance=ExtResource("1_80nbo")]
-position = Vector2(18, 290)
+position = Vector2(8, 752)
 
 [node name="WorldBoundary" parent="." unique_id=278746454 instance=ExtResource("3_feb5d")]
 position = Vector2(76, 1149)
@@ -47,6 +47,7 @@ position = Vector2(83, 668)
 
 [node name="Platform3" parent="Platforms" unique_id=1009950720 instance=ExtResource("2_e2o6t")]
 position = Vector2(122, 562)
+size = 5
 
 [node name="Platform4" parent="Platforms" unique_id=2088769053 instance=ExtResource("2_e2o6t")]
 position = Vector2(224, 113)
@@ -56,7 +57,7 @@ position = Vector2(174, 198)
 size = 3
 
 [node name="Platform6" parent="Platforms" unique_id=1370208644 instance=ExtResource("2_e2o6t")]
-position = Vector2(223, -104)
+position = Vector2(208, -104)
 
 [node name="Platform7" parent="Platforms" unique_id=598916574 instance=ExtResource("2_e2o6t")]
 position = Vector2(145, 329)
@@ -66,3 +67,4 @@ position = Vector2(186, 453)
 
 [node name="Platform9" parent="Platforms" unique_id=1348149929 instance=ExtResource("2_e2o6t")]
 position = Vector2(274, 0)
+size = 3
