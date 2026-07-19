@@ -1,15 +1,16 @@
 extends CharacterBody2D
 
-
 const SPEED = 300.0
 const JUMP_VELOCITY = -600.0
+
+var falling: bool = false
 
 @onready var ears: Ears = $Ears
 @onready var left_ear_line = $LeftEarLine
 @onready var left_ear_connector: Node2D = $LeftEarConnector
 @onready var right_ear_line: Line2D = $RightEarLine
 @onready var right_ear_connector: Node2D = $RightEarConnector
-@onready var sfx: AudioStreamPlayer2D = $SFX
+@onready var sfx: PlayerSFX = $SFX
 
 func _process(_delta: float) -> void:
 		
@@ -23,9 +24,13 @@ func _process(_delta: float) -> void:
 	]
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
+	if is_on_floor():
+		if falling:
+			falling = false
+			sfx.land()
+	else:
 		velocity += get_gravity() * delta
+		falling = true
 
 	# Handle jump.
 	#if Input.is_action_just_pressed("jump") and is_on_floor():
