@@ -92,4 +92,17 @@ position = Vector2(0, -56)
 libraries/ = SubResource("AnimationLibrary_qjkh3")
 autoplay = &"idle"
 
+[node name="LeftEarLine" type="Line2D" parent="." unique_id=910688785]
+width = 4.0
+
+[node name="RightEarLine" type="Line2D" parent="." unique_id=1118336777]
+width = 4.0
+
+[node name="LeftEarConnector" type="Node2D" parent="." unique_id=804848504]
+position = Vector2(0, -49)
+
+[node name="RightEarConnector" type="Node2D" parent="." unique_id=44308389]
+position = Vector2(0, -49)
+
 [connection signal="grapple" from="Ears" to="." method="_on_right_hand_grapple"]
+[connection signal="grapple_done" from="Ears" to="." method="_on_ears_grapple_done"]

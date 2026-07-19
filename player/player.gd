@@ -5,6 +5,21 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -600.0
 
 @onready var ears: Ears = $Ears
+@onready var left_ear_line = $LeftEarLine
+@onready var left_ear_connector: Node2D = $LeftEarConnector
+@onready var right_ear_line: Line2D = $RightEarLine
+@onready var right_ear_connector: Node2D = $RightEarConnector
+
+func _process(_delta: float) -> void:
+		
+	right_ear_line.points = [
+		right_ear_line.to_local(right_ear_connector.global_position - (Vector2.LEFT * 8)),
+		right_ear_line.to_local(ears.global_position - (Vector2.LEFT * 8))
+	]
+	left_ear_line.points = [
+		left_ear_line.to_local(left_ear_connector.global_position - (Vector2.RIGHT * 8)),
+		left_ear_line.to_local(ears.global_position - (Vector2.RIGHT * 8))
+	]
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -17,6 +32,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("ears"):
 		ears.charge(delta)
 	elif Input.is_action_just_released("ears"):
+		left_ear_line.visible = true
+		right_ear_line.visible = true
 		ears.extend()
 	
 	# Get the input direction and handle the movement/deceleration.
@@ -38,6 +55,6 @@ func grapple(body: Node2D) -> void:
 func _on_right_hand_grapple(body: Node2D) -> void:
 	grapple(body)
 
-
-func _on_left_hand_grapple(body: Node2D) -> void:
-	grapple(body)
+func _on_ears_grapple_done() -> void:
+	left_ear_line.visible = false
+	right_ear_line.visible = false

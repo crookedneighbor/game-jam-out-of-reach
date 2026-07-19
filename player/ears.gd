@@ -3,6 +3,7 @@ class_name Ears extends Area2D
 @onready var sprite: Sprite2D = $Sprite2D
 
 signal grapple
+signal grapple_done
 
 var original_position: Vector2
 var extend_direction: Vector2 = Vector2.UP
@@ -70,6 +71,7 @@ func retract() -> void:
 	await extending_tween.finished
 	charge_amount = 0
 	extending = false
+	grapple_done.emit()
 
 func _on_body_entered(body: Node2D) -> void:
 	if !extending:
