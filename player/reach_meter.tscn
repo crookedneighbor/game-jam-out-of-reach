@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://pyrt44f0dwvf"]
+
+[ext_resource type="Script" uid="uid://d2e8lvu4urpse" path="res://player/reach_meter.gd" id="1_i2p1a"]
+[ext_resource type="Texture2D" uid="uid://byaeklb4nh2lc" path="res://player/sprites/reach-bar-empty.png" id="1_uwxv2"]
+[ext_resource type="Texture2D" uid="uid://wtw7od5gp27x" path="res://player/sprites/reach-bar-full.png" id="2_i2p1a"]
+
+[node name="ReachMeter" type="CanvasLayer" unique_id=688684179]
+script = ExtResource("1_i2p1a")
+
+[node name="Container" type="NinePatchRect" parent="." unique_id=708935557]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 104.0
+offset_bottom = 24.0
+texture = ExtResource("1_uwxv2")
+region_rect = Rect2(0, 0, 48, 16)
+patch_margin_left = 16
+patch_margin_top = 8
+patch_margin_right = 16
+patch_margin_bottom = 8
+
+[node name="Full" type="NinePatchRect" parent="." unique_id=913387214]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 104.0
+offset_bottom = 24.0
+texture = ExtResource("2_i2p1a")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8

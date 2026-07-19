@@ -48,11 +48,17 @@ func _process(_delta) -> void:
 	retract()
 	grappling = false
 
-func extend() -> void:
+func cancel_charge() -> void:
+	sprite.frame = 0
+	charge_amount = 0
+
+func extend() -> int:
 	if extending:
-		return
+		return 0
 	extending = true
 	sprite.frame = 0
+	
+	var amount_to_spend = int(floor(charge_amount / 50)) + 1
  
 	if extending_tween:
 		extending_tween.kill()
@@ -62,6 +68,8 @@ func extend() -> void:
 	extending_tween.set_ease(Tween.EASE_OUT)
 	extending_tween.tween_property(self, "position", position + Vector2.from_angle(rotation - 1.6666) * charge_amount, extend_time)
 	retract()
+	
+	return amount_to_spend
 	
 func retract() -> void:
 	if !extending_tween:

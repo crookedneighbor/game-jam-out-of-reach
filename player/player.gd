@@ -11,6 +11,7 @@ var falling: bool = false
 @onready var right_ear_line: Line2D = $RightEarLine
 @onready var right_ear_connector: Node2D = $RightEarConnector
 @onready var sfx: PlayerSFX = $SFX
+@onready var reach_meter: CanvasLayer = $ReachMeter
 
 func _process(_delta: float) -> void:
 		
@@ -38,9 +39,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("ears"):
 		ears.charge(delta)
 	elif Input.is_action_just_released("ears"):
-		left_ear_line.visible = true
-		right_ear_line.visible = true
-		ears.extend()
+		if !reach_meter.can_extend():
+			ears.cancel_charge()
+		else:
+			left_ear_line.visible = true
+			right_ear_line.visible = true
+			var amt = ears.extend()
+			reach_meter.use(amt)
 	
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
