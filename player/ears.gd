@@ -72,6 +72,15 @@ func retract() -> void:
 	extending = false
 	grapple_done.emit()
 
+func get_target_x() -> int:
+	var base = global_position.x
+	if rotation > 0:
+		return base + 32
+	elif rotation < 0:
+		return base - 32
+	
+	return base
+
 func _on_body_entered(body: Node2D) -> void:
 	if !extending:
 		return

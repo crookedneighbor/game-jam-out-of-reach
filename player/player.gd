@@ -62,7 +62,7 @@ func grapple(body: Node2D) -> void:
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_QUAD)
 	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "global_position", Vector2.UP * 100 + body.global_position, .3)
+	tween.tween_property(self, "global_position", Vector2.UP * 100 + Vector2(ears.get_target_x(), body.global_position.y), .3)
 
 func _on_right_hand_grapple(body: Node2D) -> void:
 	grapple(body)
