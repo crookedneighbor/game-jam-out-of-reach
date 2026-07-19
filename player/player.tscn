@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bf3060otn4xwb" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Texture2D" uid="uid://qtlksdy63btt" path="res://player/bunny.png" id="2_g1dw6"]
 [ext_resource type="PackedScene" uid="uid://cwk4wdm4gmbl" path="res://player/ears.tscn" id="3_g1dw6"]
+[ext_resource type="PackedScene" uid="uid://ctydhogaji25p" path="res://player/sfx.tscn" id="4_yw30f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yuy2b"]
 radius = 16.0
@@ -105,6 +106,8 @@ position = Vector2(0, -49)
 
 [node name="RightEarConnector" type="Node2D" parent="." unique_id=44308389]
 position = Vector2(0, -49)
+
+[node name="SFX" parent="." unique_id=1068241649 instance=ExtResource("4_yw30f")]
 
 [connection signal="grapple" from="Ears" to="." method="_on_right_hand_grapple"]
 [connection signal="grapple_done" from="Ears" to="." method="_on_ears_grapple_done"]

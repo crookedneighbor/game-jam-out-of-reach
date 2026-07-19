@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ctydhogaji25p"]
+
+[ext_resource type="AudioStream" uid="uid://gltbw2mlrrx1" path="res://player/sfx/jump.wav" id="1_p6iug"]
+[ext_resource type="Script" uid="uid://b5kooui06nym8" path="res://player/sfx.gd" id="2_lcngp"]
+
+[node name="SFX" type="AudioStreamPlayer2D" unique_id=1068241649]
+stream = ExtResource("1_p6iug")
+script = ExtResource("2_lcngp")

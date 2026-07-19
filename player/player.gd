@@ -9,6 +9,7 @@ const JUMP_VELOCITY = -600.0
 @onready var left_ear_connector: Node2D = $LeftEarConnector
 @onready var right_ear_line: Line2D = $RightEarLine
 @onready var right_ear_connector: Node2D = $RightEarConnector
+@onready var sfx: AudioStreamPlayer2D = $SFX
 
 func _process(_delta: float) -> void:
 		
@@ -52,6 +53,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func grapple(body: Node2D) -> void:
+	sfx.jump()
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_QUAD)
 	tween.set_ease(Tween.EASE_OUT)
