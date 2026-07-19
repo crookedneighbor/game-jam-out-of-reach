@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cwk4wdm4gmbl"]
+
+[ext_resource type="Script" uid="uid://c62l2eeiptllt" path="res://player/ears.gd" id="1_xc7ft"]
+[ext_resource type="Texture2D" uid="uid://b7f6y5b8jlbf4" path="res://player/bunny-ears-curl.png" id="2_g3x63"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g1dw6"]
+radius = 12.0
+height = 26.0
+
+[node name="Ears" type="Area2D" unique_id=216123478]
+collision_layer = 5
+collision_mask = 8
+script = ExtResource("1_xc7ft")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1772394716]
+texture = ExtResource("2_g3x63")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=786197909]
+position = Vector2(0, -4)
+shape = SubResource("CapsuleShape2D_g1dw6")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

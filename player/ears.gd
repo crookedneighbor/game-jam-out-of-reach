@@ -1,12 +1,11 @@
-class_name Hand extends Area2D
+class_name Ears extends Area2D
 
-@export_enum("Left", "Right") var hand_direction: String
+@onready var sprite: Sprite2D = $Sprite2D
 
 signal grapple
 
 var original_position: Vector2
-var charge_direction: Vector2
-var extend_direction: Vector2
+var extend_direction: Vector2 = Vector2.UP
 
 var extending: bool = false
 var grappling: bool = false
@@ -19,25 +18,25 @@ var extending_tween: Tween
 
 func _ready() -> void:
 	original_position = position
-	if hand_direction == "Left":
-		charge_direction = Vector2.RIGHT + Vector2.DOWN
-		extend_direction = Vector2.LEFT + Vector2.UP
-	else:
-		charge_direction = Vector2.LEFT + Vector2.DOWN
-		extend_direction = Vector2.RIGHT + Vector2.UP
 
 func charge(delta: float) -> void:
 	if extending:
 		return
 	
 	charge_amount += delta * 200
+		
 	
 	if charge_amount >= max_charge:
 		charge_amount = max_charge
+		sprite.frame = 3
 		return
-
-	var tween = create_tween()
-	tween.tween_property(self, "position", position + charge_direction * charge_amount / 50, 0.1)
+	
+	if charge_amount >= max_charge * .75:
+		sprite.frame = 2
+	elif charge_amount >= max_charge * .5:
+		sprite.frame = 1
+	else:
+		sprite.frame = 0
 
 func _process(_delta) -> void:
 	if !grappling:
@@ -53,6 +52,7 @@ func extend() -> void:
 	if extending:
 		return
 	extending = true
+	sprite.frame = 0
  
 	if extending_tween:
 		extending_tween.kill()

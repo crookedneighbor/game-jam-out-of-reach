@@ -4,9 +4,7 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -600.0
 
-@onready var right_hand: Hand = $RightHand
-@onready var left_hand: Hand = $LeftHand
-
+@onready var ears: Ears = $Ears
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -16,15 +14,11 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	#if Input.is_action_just_pressed("jump") and is_on_floor():
 	#	velocity.y = JUMP_VELOCITY
-	if Input.is_action_pressed("right_hand"):
-		right_hand.charge(delta)
-	elif Input.is_action_just_released("right_hand"):
-		right_hand.extend()
-	if Input.is_action_pressed("left_hand"):
-		left_hand.charge(delta)
-	elif Input.is_action_just_released("left_hand"):
-		left_hand.extend()
-
+	if Input.is_action_pressed("ears"):
+		ears.charge(delta)
+	elif Input.is_action_just_released("ears"):
+		ears.extend()
+	
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("left", "right")

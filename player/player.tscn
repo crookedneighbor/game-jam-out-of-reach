@@ -1,35 +1,95 @@
 [gd_scene format=3 uid="uid://c4v73ylvw61y2"]
 
-[ext_resource type="Texture2D" uid="uid://by5nk74vwjvh2" path="res://icon.svg" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://bf3060otn4xwb" path="res://player/player.gd" id="1_rkbax"]
-[ext_resource type="PackedScene" uid="uid://cwk4wdm4gmbl" path="res://player/hand.tscn" id="3_g1dw6"]
+[ext_resource type="Texture2D" uid="uid://qtlksdy63btt" path="res://player/bunny.png" id="2_g1dw6"]
+[ext_resource type="PackedScene" uid="uid://cwk4wdm4gmbl" path="res://player/ears.tscn" id="3_g1dw6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yuy2b"]
-radius = 72.0
-height = 148.0
+radius = 16.0
+height = 64.0
+
+[sub_resource type="Animation" id="Animation_g1dw6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ears:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -56)]
+}
+
+[sub_resource type="Animation" id="Animation_yw30f"]
+resource_name = "idle"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ears:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.32, 0.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -56), Vector2(0, -54), Vector2(0, -52)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qjkh3"]
+_data = {
+&"RESET": SubResource("Animation_g1dw6"),
+&"idle": SubResource("Animation_yw30f")
+}
 
 [node name="Player" type="CharacterBody2D" unique_id=113298104]
 collision_mask = 2
 script = ExtResource("1_rkbax")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1063160456]
-position = Vector2(1, -53)
-texture = ExtResource("1_oul6g")
+position = Vector2(0, -23)
+texture = ExtResource("2_g1dw6")
+hframes = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1395299302]
-position = Vector2(0, -52)
+position = Vector2(0, -32)
 shape = SubResource("CapsuleShape2D_yuy2b")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=138700807]
 limit_bottom = 800
 
-[node name="RightHand" parent="." unique_id=216123478 instance=ExtResource("3_g1dw6")]
-position = Vector2(104, -120)
-hand_direction = "Right"
+[node name="Ears" parent="." unique_id=216123478 instance=ExtResource("3_g1dw6")]
+position = Vector2(0, -56)
 
-[node name="LeftHand" parent="." unique_id=759297434 instance=ExtResource("3_g1dw6")]
-position = Vector2(-112, -120)
-hand_direction = "Left"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=976388420]
+libraries/ = SubResource("AnimationLibrary_qjkh3")
+autoplay = &"idle"
 
-[connection signal="grapple" from="RightHand" to="." method="_on_right_hand_grapple"]
-[connection signal="grapple" from="LeftHand" to="." method="_on_left_hand_grapple"]
+[connection signal="grapple" from="Ears" to="." method="_on_right_hand_grapple"]
