@@ -14,11 +14,11 @@ func _process(_delta: float) -> void:
 		
 	right_ear_line.points = [
 		right_ear_line.to_local(right_ear_connector.global_position - (Vector2.LEFT * 8)),
-		right_ear_line.to_local(ears.global_position - (Vector2.LEFT * 8))
+		right_ear_line.to_local(ears.global_position - (Vector2.LEFT * 8) + (Vector2.UP * 10))
 	]
 	left_ear_line.points = [
 		left_ear_line.to_local(left_ear_connector.global_position - (Vector2.RIGHT * 8)),
-		left_ear_line.to_local(ears.global_position - (Vector2.RIGHT * 8))
+		left_ear_line.to_local(ears.global_position - (Vector2.RIGHT * 8) + (Vector2.UP * 10))
 	]
 
 func _physics_process(delta: float) -> void:
