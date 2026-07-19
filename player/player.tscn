@@ -93,9 +93,11 @@ libraries/ = SubResource("AnimationLibrary_qjkh3")
 autoplay = &"idle"
 
 [node name="LeftEarLine" type="Line2D" parent="." unique_id=910688785]
+visible = false
 width = 4.0
 
 [node name="RightEarLine" type="Line2D" parent="." unique_id=1118336777]
+visible = false
 width = 4.0
 
 [node name="LeftEarConnector" type="Node2D" parent="." unique_id=804848504]

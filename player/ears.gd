@@ -6,7 +6,6 @@ signal grapple
 signal grapple_done
 
 var original_position: Vector2
-var extend_direction: Vector2 = Vector2.UP
 
 var extending: bool = false
 var grappling: bool = false
@@ -61,7 +60,7 @@ func extend() -> void:
 	extending_tween = create_tween()
 	extending_tween.set_trans(Tween.TRANS_QUAD)
 	extending_tween.set_ease(Tween.EASE_OUT)
-	extending_tween.tween_property(self, "position", position + extend_direction * charge_amount, extend_time)
+	extending_tween.tween_property(self, "position", position + Vector2.from_angle(rotation - 1.6666) * charge_amount, extend_time)
 	retract()
 	
 func retract() -> void:
