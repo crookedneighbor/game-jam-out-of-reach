@@ -1,24 +1,34 @@
 [gd_scene format=3 uid="uid://j8t7gexuxh1d"]
 
-[sub_resource type="Gradient" id="Gradient_w5ddp"]
-colors = PackedColorArray(0.7262233, 3.4172833e-06, 5.7756904e-07, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_x5ryl"]
-gradient = SubResource("Gradient_w5ddp")
-fill_to = Vector2(0, 0)
+[ext_resource type="Texture2D" uid="uid://dy68qkqsenniy" path="res://platform/platform-middle.png" id="1_2q7nh"]
+[ext_resource type="Script" uid="uid://cluivgys7bido" path="res://platform/platform.gd" id="1_gi7l4"]
+[ext_resource type="Texture2D" uid="uid://x5jshwq3wi37" path="res://platform/platform-left.png" id="2_s260p"]
+[ext_resource type="Texture2D" uid="uid://cc6gvfw7qic62" path="res://platform/platform-right.png" id="3_s260p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x5ryl"]
-size = Vector2(154, 34)
+resource_local_to_scene = true
+size = Vector2(80, 16)
 
 [node name="Platform" type="StaticBody2D" unique_id=2842285]
 collision_layer = 10
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=157698767]
-position = Vector2(-2.0000038, -7)
-scale = Vector2(2.40625, 0.53125)
-texture = SubResource("GradientTexture2D_x5ryl")
+script = ExtResource("1_gi7l4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1676500803]
-position = Vector2(-1, -7)
+position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_x5ryl")
 one_way_collision = true
+
+[node name="Middle" type="Sprite2D" parent="." unique_id=157698767]
+texture_repeat = 2
+position = Vector2(-3.8146973e-06, -7)
+texture = ExtResource("1_2q7nh")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 16)
+
+[node name="Left" type="Sprite2D" parent="." unique_id=1172694044]
+position = Vector2(-32, -7)
+texture = ExtResource("2_s260p")
+
+[node name="Right" type="Sprite2D" parent="." unique_id=1732725110]
+position = Vector2(32, -7)
+texture = ExtResource("3_s260p")
