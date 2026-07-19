@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://bapp1jeqk3ltv"]
 
+[ext_resource type="Script" uid="uid://06ggs3eru06s" path="res://game.gd" id="1_7jktm"]
 [ext_resource type="PackedScene" uid="uid://c4v73ylvw61y2" path="res://player/player.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://j8t7gexuxh1d" path="res://platform/platform.tscn" id="2_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://dryvicg0hwlxi" path="res://killzone/world_boundary.tscn" id="3_feb5d"]
@@ -24,6 +25,7 @@ texture = ExtResource("4_fc0e3")
 sources/0 = SubResource("TileSetAtlasSource_7jktm")
 
 [node name="Game" type="Node2D" unique_id=437270763]
+script = ExtResource("1_7jktm")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1538363814]
 position = Vector2(18, 290)
@@ -31,7 +33,7 @@ tile_map_data = PackedByteArray("AADY/xAAAAAAAAkAAADY/xEAAAAAAAkAAADY/xIAAAAAAAk
 tile_set = SubResource("TileSet_yuy2b")
 
 [node name="Player" parent="." unique_id=113298104 instance=ExtResource("1_80nbo")]
-position = Vector2(8, 752)
+position = Vector2(8, 756)
 
 [node name="WorldBoundary" parent="." unique_id=278746454 instance=ExtResource("3_feb5d")]
 position = Vector2(76, 1149)
@@ -68,3 +70,20 @@ position = Vector2(186, 453)
 [node name="Platform9" parent="Platforms" unique_id=1348149929 instance=ExtResource("2_e2o6t")]
 position = Vector2(274, 0)
 size = 3
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1488440788]
+
+[node name="RestartButton" type="Button" parent="CanvasLayer" unique_id=783995545]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -56.0
+offset_top = 8.0
+offset_right = -5.0
+offset_bottom = 39.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "Reset"
+
+[connection signal="pressed" from="CanvasLayer/RestartButton" to="." method="restart"]
