@@ -84,6 +84,7 @@ offset_bottom = 39.0
 grow_horizontal = 0
 size_flags_horizontal = 8
 size_flags_vertical = 0
+theme_override_font_sizes/font_size = 32
 text = "Reset"
 
 [node name="Instructions" type="Node" parent="." unique_id=1194937755]
