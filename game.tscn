@@ -86,4 +86,28 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "Reset"
 
+[node name="Instructions" type="Node" parent="." unique_id=1194937755]
+
+[node name="Label" type="Label" parent="Instructions" unique_id=1941447357]
+offset_left = -280.0
+offset_top = 536.0
+offset_right = -12.0
+offset_bottom = 682.0
+theme_override_font_sizes/font_size = 32
+text = "←/→              aim ears
+
+hold space           charge ears
+
+release space      release ears"
+
+[node name="Label2" type="Label" parent="Instructions" unique_id=1378113335]
+offset_left = 200.0
+offset_top = 328.0
+offset_right = 454.0
+offset_bottom = 420.0
+theme_override_font_sizes/font_size = 32
+text = "Watch your Reach Meter
+When you run out, the
+game is over"
+
 [connection signal="pressed" from="CanvasLayer/RestartButton" to="." method="restart"]

@@ -22,6 +22,10 @@ window/size/viewport_height=360
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom_font="uid://bmovff1ei2ni1"
+
 [input]
 
 left={
