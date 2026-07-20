@@ -58,7 +58,7 @@ func extend() -> int:
 	extending = true
 	sprite.frame = 0
 	
-	var amount_to_spend = int(floor(charge_amount / 50)) + 5
+	var amount_to_spend = int(floor(charge_amount / 50)) + 3
  
 	if extending_tween:
 		extending_tween.kill()
