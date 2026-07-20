@@ -129,17 +129,14 @@ text = "Reset"
 [node name="Instructions" type="Node" parent="." unique_id=1194937755]
 
 [node name="Label" type="Label" parent="Instructions" unique_id=1941447357]
-offset_left = -296.0
-offset_top = 504.0
-offset_right = -28.0
-offset_bottom = 718.0
+offset_left = -304.0
+offset_top = 576.0
+offset_right = -36.0
+offset_bottom = 790.0
 theme_override_font_sizes/font_size = 32
 text = "←/→              aim ears
-
 hold space           charge ears
-
 release space      release ears
-
 ↓                       drop below"
 
 [node name="Label2" type="Label" parent="Instructions" unique_id=1378113335]
@@ -150,6 +147,24 @@ offset_bottom = 420.0
 theme_override_font_sizes/font_size = 32
 text = "Watch your Reach Meter
 When you run out, the
-game is over"
+game is over. Press \"r\"
+to restart and try again"
+
+[node name="Label3" type="Label" parent="Instructions" unique_id=2033912423]
+offset_left = 152.0
+offset_top = 712.0
+offset_right = 308.0
+offset_bottom = 787.0
+theme_override_font_sizes/font_size = 48
+text = "Moog Moves
+to the Moon"
+
+[node name="Label4" type="Label" parent="Instructions" unique_id=2059417819]
+offset_left = 272.0
+offset_top = -2360.0
+offset_right = 401.0
+offset_bottom = -2324.0
+theme_override_font_sizes/font_size = 48
+text = "Well Done!"
 
 [connection signal="pressed" from="CanvasLayer/RestartButton" to="." method="restart"]
