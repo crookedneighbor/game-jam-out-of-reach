@@ -134,10 +134,10 @@ offset_top = 576.0
 offset_right = -36.0
 offset_bottom = 790.0
 theme_override_font_sizes/font_size = 32
-text = "←/→              aim ears
+text = "left/right           aim ears
 hold space           charge ears
 release space      release ears
-↓                       drop below"
+down                   drop below"
 
 [node name="Label2" type="Label" parent="Instructions" unique_id=1378113335]
 offset_left = 200.0
