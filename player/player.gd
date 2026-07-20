@@ -12,6 +12,7 @@ var falling: bool = false
 @onready var right_ear_connector: Node2D = $RightEarConnector
 @onready var sfx: PlayerSFX = $SFX
 @onready var reach_meter: CanvasLayer = $ReachMeter
+@onready var animation: AnimationPlayer = $AnimationPlayer
 
 func _process(_delta: float) -> void:
 		
@@ -36,6 +37,8 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	#if Input.is_action_just_pressed("jump") and is_on_floor():
 	#	velocity.y = JUMP_VELOCITY
+	if Input.is_action_just_pressed("ears"):
+		animation.play("charge")
 	if Input.is_action_pressed("ears"):
 		ears.charge(delta)
 	elif Input.is_action_just_released("ears"):
@@ -68,6 +71,7 @@ func grapple(body: Node2D) -> void:
 	tween.set_trans(Tween.TRANS_QUAD)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "global_position", Vector2.UP * 100 + Vector2(ears.get_target_x(), body.global_position.y), .3)
+	
 
 func _on_right_hand_grapple(body: Node2D) -> void:
 	grapple(body)
@@ -75,3 +79,4 @@ func _on_right_hand_grapple(body: Node2D) -> void:
 func _on_ears_grapple_done() -> void:
 	left_ear_line.visible = false
 	right_ear_line.visible = false
+	animation.play("idle")
