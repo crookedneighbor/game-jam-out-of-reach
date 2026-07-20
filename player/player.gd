@@ -49,14 +49,8 @@ func _physics_process(delta: float) -> void:
 			right_ear_line.visible = true
 			var amt = ears.extend()
 			reach_meter.use(amt)
-	
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	#var direction := Input.get_axis("left", "right")
-	#if direction:
-	#	velocity.x = direction * SPEED
-	#else:
-	#	velocity.x = move_toward(velocity.x, 0, SPEED)
+	elif Input.is_action_just_pressed("drop") and is_on_floor():
+		global_position.y = global_position.y + 10
 	
 	if Input.is_action_pressed("right") and ears.rotation < .45:
 		ears.rotation += delta * 2
