@@ -38,36 +38,55 @@ position = Vector2(8, 756)
 [node name="WorldBoundary" parent="." unique_id=278746454 instance=ExtResource("3_feb5d")]
 position = Vector2(76, 1149)
 
-[node name="Platforms" type="Node" parent="." unique_id=1777348994]
+[node name="Part 1 Platforms" type="Node" parent="." unique_id=1777348994]
 
-[node name="Floor" parent="Platforms" unique_id=2842285 instance=ExtResource("2_e2o6t")]
+[node name="Floor" parent="Part 1 Platforms" unique_id=2842285 instance=ExtResource("2_e2o6t")]
 position = Vector2(8, 771)
 size = 4
 
-[node name="Platform2" parent="Platforms" unique_id=1554009676 instance=ExtResource("2_e2o6t")]
+[node name="Platform2" parent="Part 1 Platforms" unique_id=1554009676 instance=ExtResource("2_e2o6t")]
 position = Vector2(83, 668)
 
-[node name="Platform3" parent="Platforms" unique_id=1009950720 instance=ExtResource("2_e2o6t")]
+[node name="Platform3" parent="Part 1 Platforms" unique_id=1009950720 instance=ExtResource("2_e2o6t")]
 position = Vector2(122, 562)
 size = 5
 
-[node name="Platform4" parent="Platforms" unique_id=2088769053 instance=ExtResource("2_e2o6t")]
+[node name="Platform4" parent="Part 1 Platforms" unique_id=2088769053 instance=ExtResource("2_e2o6t")]
 position = Vector2(224, 113)
 
-[node name="Platform5" parent="Platforms" unique_id=1116012108 instance=ExtResource("2_e2o6t")]
+[node name="Platform5" parent="Part 1 Platforms" unique_id=1116012108 instance=ExtResource("2_e2o6t")]
 position = Vector2(174, 198)
 size = 3
 
-[node name="Platform6" parent="Platforms" unique_id=1370208644 instance=ExtResource("2_e2o6t")]
+[node name="Platform6" parent="Part 1 Platforms" unique_id=1370208644 instance=ExtResource("2_e2o6t")]
 position = Vector2(208, -104)
 
-[node name="Platform7" parent="Platforms" unique_id=598916574 instance=ExtResource("2_e2o6t")]
+[node name="Platform10" parent="Part 1 Platforms" unique_id=1816049155 instance=ExtResource("2_e2o6t")]
+position = Vector2(520, -376)
+
+[node name="Platform13" parent="Part 1 Platforms" unique_id=1451255018 instance=ExtResource("2_e2o6t")]
+position = Vector2(496, -480)
+
+[node name="Platform14" parent="Part 1 Platforms" unique_id=315741467 instance=ExtResource("2_e2o6t")]
+position = Vector2(376, -408)
+
+[node name="Platform15" parent="Part 1 Platforms" unique_id=1913589493 instance=ExtResource("2_e2o6t")]
+position = Vector2(296, -312)
+
+[node name="Platform11" parent="Part 1 Platforms" unique_id=752248136 instance=ExtResource("2_e2o6t")]
+position = Vector2(424, -288)
+
+[node name="Platform12" parent="Part 1 Platforms" unique_id=1875608063 instance=ExtResource("2_e2o6t")]
+position = Vector2(312, -192)
+size = 2
+
+[node name="Platform7" parent="Part 1 Platforms" unique_id=598916574 instance=ExtResource("2_e2o6t")]
 position = Vector2(145, 329)
 
-[node name="Platform8" parent="Platforms" unique_id=975477563 instance=ExtResource("2_e2o6t")]
+[node name="Platform8" parent="Part 1 Platforms" unique_id=975477563 instance=ExtResource("2_e2o6t")]
 position = Vector2(186, 453)
 
-[node name="Platform9" parent="Platforms" unique_id=1348149929 instance=ExtResource("2_e2o6t")]
+[node name="Platform9" parent="Part 1 Platforms" unique_id=1348149929 instance=ExtResource("2_e2o6t")]
 position = Vector2(274, 0)
 size = 3
 
