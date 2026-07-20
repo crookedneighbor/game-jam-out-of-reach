@@ -52,6 +52,10 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_just_pressed("drop") and is_on_floor():
 		global_position.y = global_position.y + 10
 	
+	# Debug
+	#if Input.is_action_pressed("ui_up"):
+	#	velocity += Vector2.UP * 50
+	
 	if Input.is_action_pressed("right") and ears.rotation < .45:
 		ears.rotation += delta * 2
 	if Input.is_action_pressed("left") and ears.rotation > -.45:
