@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ges81ikt1rbp"]
+
+[ext_resource type="Script" uid="uid://c3aya4o6adpcd" path="res://moon/moon.gd" id="1_74q82"]
+[ext_resource type="Texture2D" uid="uid://d07qytvca5w7g" path="res://moon/sprites/moon.png" id="1_d1jpp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yuy2b"]
+radius = 584.2191
+
+[node name="Moon" type="StaticBody2D" unique_id=1080070688]
+collision_layer = 10
+script = ExtResource("1_74q82")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1461957534]
+position = Vector2(0, -608)
+texture = ExtResource("1_d1jpp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1931336799]
+position = Vector2(0, -600)
+shape = SubResource("CircleShape2D_yuy2b")
+one_way_collision = true
