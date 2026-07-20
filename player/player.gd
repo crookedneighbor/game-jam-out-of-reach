@@ -48,6 +48,8 @@ func _physics_process(delta: float) -> void:
 			reach_meter.use(amt)
 	elif Input.is_action_just_pressed("drop") and is_on_floor():
 		global_position.y = global_position.y + 10
+		# TODO - rename to account for adding/subtracing reach
+		reach_meter.use(-5)
 	
 	# Debug
 	#if Input.is_action_pressed("ui_up"):
