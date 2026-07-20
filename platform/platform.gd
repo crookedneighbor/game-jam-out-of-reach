@@ -9,15 +9,15 @@ class_name Platform extends StaticBody2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
 
 func _ready() -> void:
-	update_sprites(size)
+	update_sprites()
 	if Engine.is_editor_hint():
 		return
 
 func _size_setter(val: int) -> void:
 	size = val
-	update_sprites(size)
+	update_sprites()
 
-func update_sprites(size: int) -> void:
+func update_sprites() -> void:
 	if !middle or !right or !left or !collision:
 		return
 
